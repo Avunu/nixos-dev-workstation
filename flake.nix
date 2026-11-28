@@ -836,7 +836,6 @@
                   libXdmcp
                   libXext
                   libXfixes
-                  libXfont
                   libXfont2
                   libXft
                   libXi

@@ -714,6 +714,7 @@
                     vscode
                     which
                     wl-mirror
+                    yubioath-flutter
                   ]
                   cfg.extraPackages
                 ];

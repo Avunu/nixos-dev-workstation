@@ -692,11 +692,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796379246,
-        "narHash": "sha256-G4YR8z1AqUKKB4I8x9iASR6idB8I8ZOXaknaWeLLzxM=",
+        "lastModified": 1796395036,
+        "narHash": "sha256-URea4dowR66wIphwDPy5cgB6+1UZCmsJ9sFaN9kaiKg=",
         "owner": "Avunu",
         "repo": "nixos-micro-desktop",
-        "rev": "aa81ec88359a58645670084a3ecbb0d415e05dc7",
+        "rev": "ba69aeccdf7311a2f2c3bd06743c535eff01d440",
         "type": "github"
       },
       "original": {

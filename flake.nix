@@ -573,6 +573,8 @@
 
             microDesktop = {
               bootMode = cfg.bootMode;
+              # bootvine over the module's plymouth default.
+              bootSplash = "bootvine";
               diskDevice = cfg.diskDevice;
               enableSsh = true;
               enableVpn = cfg.enableVpn;
@@ -596,6 +598,7 @@
 
             boot = {
               # kernelPackages = pkgs.linuxPackages_zen;
+              # Read only when microDesktop.bootSplash is "plymouth".
               plymouth.logo = ./logo.png;
               # The kernel default (16384 queued events per inotify instance)
               # overflows when a build, npm install or git checkout touches

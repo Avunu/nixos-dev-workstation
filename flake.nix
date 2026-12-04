@@ -503,6 +503,15 @@
               garbageCollector.strategy = "disabled";
             };
 
+            # Software built against OpenSSL's compiled-in defaults looks for the
+            # CA bundle at /etc/ssl/cert.pem, which NixOS does not create (it only
+            # writes /etc/ssl/certs). uv-managed CPython does, so HTTPS fetches
+            # through it fail with "unable to get local issuer certificate", e.g.
+            # actionlint-py's sdist build. Point it at the bundle NixOS already
+            # generates, which also carries any security.pki certificates.
+            environment.etc."ssl/cert.pem".source =
+              config.environment.etc."ssl/certs/ca-certificates.crt".source;
+
             # Inert unless something turns it on: mkProject does (its install
             # systems), the /etc/nixos flake of a local install does not.
             installHelper = {

@@ -657,6 +657,7 @@
                     ]
                   ))
                   [
+                    age
                     age-plugin-yubikey
                     appimage-run
                     baobab

@@ -12,9 +12,9 @@ updates:
       nix:
         patterns: ["*"]
 
-  # Nix flake inputs of the local host configuration
-  - package-ecosystem: nix
-    directory: /local
+  # GitHub Actions
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
       interval: weekly
     cooldown:
@@ -23,7 +23,7 @@ updates:
     commit-message:
       prefix: chore
     groups:
-      nix-local:
+      actions:
         patterns: ["*"]
 
   # Global npm tools (bun and friends)

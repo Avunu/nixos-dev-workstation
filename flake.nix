@@ -410,9 +410,9 @@
 
           options.devWorkstation = {
             hostName = mkOption {
-              type = types.str;
+              type = types.strMatching "[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?";
               default = "nixos";
-              description = "Hostname for the system";
+              description = "1 to 63 lowercase letters, digits and hyphens, not starting or ending with a hyphen.";
             };
             diskDevice = mkOption {
               type = types.str;

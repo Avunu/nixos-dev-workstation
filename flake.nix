@@ -1,11 +1,17 @@
 {
   description = "NixOS Development Workstation";
 
-  # Determinate Nix is built from nix-src, which cache.nixos.org does not
-  # carry. Without this, the first `nix run` / `nix build` of this flake from a
-  # machine that is not yet on Determinate compiles Nix itself. Once a machine
-  # runs Determinate Nix, determinate-nixd configures its own caches and this
-  # is no longer needed there. Same key as the --option flags in the readme.
+  # Determinate Nix is built from nix-src. The nixConfig below names the substituter
+  # and key that Determinate's advanced installation guide gives for upgrading to it.
+  # Without them, a machine that is not yet on Determinate may build Nix itself on its
+  # first build. The default output, the unattended ISO (x86_64-linux only), is built
+  # from the option defaults, because in a git checkout a flake reads only tracked files and installer/
+  # is git-ignored, so a host's own ISO comes from its host repository. Booting that
+  # default ISO on a machine where it finds no bootloader on a partition labelled ESP or boot erases
+  # /dev/nvme0n1, the default diskDevice, after a 10-second countdown. Nothing in this flake's NixOS configuration, the Determinate NixOS module, micro-desktop or the install helper sets the Determinate cache or its key on a host, so a host built from here starts without them. A developer's machine may already have them in its own Nix configuration. Nix still
+  # asks about each of the two nixConfig settings unless the answer is already saved,
+  # and after each answer whether to remember it. docs/install-new-host.md, step 2,
+  # says what to answer.
   nixConfig = {
     extra-substituters = [ "https://install.determinate.systems" ];
     extra-trusted-public-keys = [
@@ -86,8 +92,8 @@
               # gideon
               "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHZ2QESOCg6FpzUrq/7dmsFZV9WjUWOE/YA8ywNj4xJb"
             ];
-            # Determinate Nix is not in cache.nixos.org; without this, building
-            # a host repo from a machine not yet on Determinate compiles Nix.
+            # Determinate Nix may not be in cache.nixos.org, so without this, a host
+            # repo built from a machine not yet on Determinate may compile Nix.
             nixConfig = {
               extra-substituters = [ "https://install.determinate.systems" ];
               extra-trusted-public-keys = [
@@ -394,10 +400,8 @@
             # Swaps nix.package for Determinate Nix and runs the daemon as
             # determinate-nixd, which owns /etc/nix/nix.conf; everything NixOS
             # generates from nix.settings (here and in microDesktop) moves to
-            # nix.custom.conf, which it includes. determinate-nixd appends its
-            # own extra-substituters and extra-experimental-features after
-            # that include, so those settings add to Determinate's rather than
-            # replace them. `determinate.enable = false` backs it out.
+            # nix.custom.conf, which it includes. `determinate.enable = false` backs
+            # it out.
             inputs.determinate.nixosModules.default
             inputs.nixos-micro-desktop.nixosModules.microDesktop
             inputs.nixos-rclone.nixosModules.default

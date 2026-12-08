@@ -1,0 +1,14 @@
+name: Docs
+on:
+  pull_request:
+    paths:
+      - docs/**
+      - .github/workflows/docs.yml
+permissions: {}
+jobs:
+  docs:
+    permissions:
+      contents: read
+    uses: Avunu/site-docs/.github/workflows/check-docs.yml@d3a5f272bccb8342614dc8894731ddd09948fb26 # v0.4.2
+    with:
+      path: nixos-dev-workstation

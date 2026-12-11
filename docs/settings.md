@@ -1,6 +1,6 @@
 ---
 description: Reference for the devWorkstation settings in a host repository, with the type, default and meaning of each key.
-order: 7
+order: 8
 ---
 
 # Settings

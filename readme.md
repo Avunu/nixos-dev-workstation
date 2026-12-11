@@ -15,6 +15,7 @@ wizard, an installer ISO and agenix.
 - **System**: nix-ld and AppImage support.
 - **SSH**: `SSH_AUTH_SOCK` points at `~/.bitwarden-ssh-agent.sock`, and the Bitwarden desktop app is installed.
 - **VPN**: `devWorkstation.enableVpn`, off by default, adds the NetworkManager VPN plugins.
+- **Remote access**: the Tailscale daemon, on by default. See [Remote access](docs/remote-access.md).
 - **File sync**: the nixos-rclone module is imported, and `rclone` is installed.
 - **Secrets**: agenix is imported, and its CLI is installed.
 - **Nix**: Determinate Nix, with `determinate-nixd` as the daemon. See [Determinate Nix](#determinate-nix).

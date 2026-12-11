@@ -1,6 +1,6 @@
 ---
 description: Symptoms you may meet while installing or keeping a host repository, with the cause and the page that fixes each one.
-order: 9
+order: 10
 ---
 
 # Troubleshooting

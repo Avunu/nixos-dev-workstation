@@ -1,6 +1,6 @@
 ---
 description: Reference for the flake outputs of a host repository, the commands behind them, and the environment variables the installer reads.
-order: 8
+order: 9
 ---
 
 # Outputs and variables

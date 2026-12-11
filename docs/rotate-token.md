@@ -1,6 +1,6 @@
 ---
 description: Add a read-only GitHub token to a host repository, rotate it, and get a machine without one back into sync.
-order: 6
+order: 7
 ---
 
 # Read-only token

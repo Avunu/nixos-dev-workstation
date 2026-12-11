@@ -20,6 +20,7 @@ Each machine also has its own host repository, private by default. The repositor
 - [Install a new host](install-new-host.md): Create a host repository for a machine that has none, publish it to GitHub, add its token, and install the machine from it.
 - [Install from a host](install-from-host.md): Install or reinstall a machine from its existing host repository, over the network or from an unattended ISO.
 - [Keep a machine in sync](keep-in-sync.md): How an installed machine follows its host repository, how to push a change and apply it now, and how to make the first switch to Determinate Nix.
+- [Remote access](remote-access.md): Reach a workstation from another device with Tailscale and SSH, and turn Tailscale off on a machine that should not have it.
 
 ## Reference
 

@@ -914,6 +914,9 @@
             services = {
               # enable smart card readers
               pcscd.enable = true;
+              # Remote access. A machine joins no network until someone runs
+              # `tailscale up` on it (docs/remote-access.md).
+              tailscale.enable = mkDefault true;
             };
 
             # overrides to allow rootless distrobox containers

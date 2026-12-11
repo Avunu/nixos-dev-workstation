@@ -1,6 +1,6 @@
 ---
 description: How the machine identity and the encrypted secrets in a host repository work, and how to edit them or change who can decrypt them.
-order: 5
+order: 6
 ---
 
 # Secrets

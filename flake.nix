@@ -45,6 +45,10 @@
       url = "github:Avunu/nixos-install-helper";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    rakazo-nix = {
+      url = "github:Avunu/rakazo-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -406,6 +410,10 @@
             inputs.nixos-micro-desktop.nixosModules.microDesktop
             inputs.nixos-rclone.nixosModules.default
             inputs.agenix.nixosModules.default
+            # Rakazo's desktop app, command-line client, connectors and meeting
+            # transcription, all off until a host repository turns them on under
+            # services.rakazo-nix (docs/rakazo.md). It sets no container option.
+            inputs.rakazo-nix.nixosModules.desktop
             # For installHelper.flakeStyle/repo, read below. mkProject imports
             # the same file into its install systems; the module system
             # de-duplicates it by path.

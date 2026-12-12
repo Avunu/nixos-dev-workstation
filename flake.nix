@@ -681,6 +681,7 @@
                     gh
                     gimp
                     git
+                    git-lfs
                     github-desktop
                     gnome-disk-utility
                     gnome-logs

@@ -716,7 +716,7 @@
                     rclone
                     remmina
                     ripgrep
-                    rustdesk
+                    rustdesk-flutter
                     scrcpy
                     screen
                     service-wrapper

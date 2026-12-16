@@ -713,11 +713,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797387763,
-        "narHash": "sha256-Mi60dH9WkB1FZXzcIona+VG4gkb7TctYRQ4aihpb8K0=",
+        "lastModified": 1797425171,
+        "narHash": "sha256-uylOO9D9vNPpOygsDusT7EOvKR0P0hl5XHPD96DP1CM=",
         "owner": "Avunu",
         "repo": "nixos-rclone",
-        "rev": "6ee41821317f78b34cdf24ffe204bdba2f4a75d7",
+        "rev": "ad733b00edf65ee9e68c861d13c6b73060109706",
         "type": "github"
       },
       "original": {

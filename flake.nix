@@ -39,7 +39,7 @@
     };
     nixos-rclone = {
       url = "github:Avunu/nixos-rclone";
-      inputs.nixpkgs.follows = "nixpkgs";
+      # inputs.nixpkgs.follows = "nixpkgs";
     };
     nixos-install-helper = {
       url = "github:Avunu/nixos-install-helper";
@@ -696,7 +696,7 @@
                     killall
                     libreoffice-stable
                     msedit
-                    nirimod
+                    # nirimod
                     nixd
                     nixfmt
                     nodejs_26

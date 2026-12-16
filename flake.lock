@@ -693,11 +693,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797341015,
-        "narHash": "sha256-vgPWlXZ/Iu+n+tN+bWpBWHmNjl7rphJczhnTBL0pA7M=",
+        "lastModified": 1797379024,
+        "narHash": "sha256-xKdKYzIcpByMZSjV1wnjKNeW3fbFgdECKmHUQa84zPc=",
         "owner": "Avunu",
         "repo": "nixos-micro-desktop",
-        "rev": "94786b18fd4b8d49ac21a1e9ac08ade053c6b910",
+        "rev": "dc398979c8dbe8d93469adb046e32b9e8ac0d397",
         "type": "github"
       },
       "original": {
@@ -710,9 +710,7 @@
       "inputs": {
         "flake-parts": "flake-parts_4",
         "git-hooks-nix": "git-hooks-nix_2",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": "nixpkgs_3"
       },
       "locked": {
         "lastModified": 1796429892,
@@ -822,6 +820,22 @@
     },
     "nixpkgs_3": {
       "locked": {
+        "lastModified": 1795911899,
+        "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_4": {
+      "locked": {
         "lastModified": 1797189117,
         "narHash": "sha256-vrZ57D6py3H5lm1PIVOoIsn2MKetRMkXCz/YKuyb19A=",
         "owner": "NixOS",
@@ -861,7 +875,7 @@
         "nixos-install-helper": "nixos-install-helper",
         "nixos-micro-desktop": "nixos-micro-desktop",
         "nixos-rclone": "nixos-rclone",
-        "nixpkgs": "nixpkgs_3"
+        "nixpkgs": "nixpkgs_4"
       }
     },
     "rust-overlay": {

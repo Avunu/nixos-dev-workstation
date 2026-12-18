@@ -484,6 +484,24 @@
               default = false;
               description = "Enable VPN support";
             };
+            windowManager = mkOption {
+              type = types.nullOr (
+                types.enum [
+                  "niri"
+                  "umbriel"
+                ]
+              );
+              default = null;
+              description = ''
+                The window manager the Noctalia shell runs on, passed to
+                microDesktop.windowManager. `null` (the default) is umbriel,
+                the compositor Noctalia is built for. `niri` runs it on niri
+                with the Noctalia keybinds.
+              '';
+              # Hidden from the installer wizard, as microDesktop.windowManager
+              # is: a host opts in from host.nix.
+              visible = false;
+            };
           };
 
           config = {
@@ -607,6 +625,7 @@
               timeZone = cfg.timeZone;
               upgradeFlake = mkIf repoManaged config.installHelper.repo.flakeRef;
               username = cfg.username;
+              windowManager = cfg.windowManager;
             };
 
             boot = {

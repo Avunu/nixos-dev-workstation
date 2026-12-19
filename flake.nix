@@ -45,6 +45,11 @@
       url = "github:Avunu/nixos-install-helper";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # The AutoCraft Task Runner (services.autocraft-task-runner).
+    autocraft-nix = {
+      url = "github:Avunu/autocraft-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -410,6 +415,7 @@
             # the same file into its install systems; the module system
             # de-duplicates it by path.
             inputs.nixos-install-helper.nixosModules.installHelper
+            inputs.autocraft-nix.nixosModules.task-runner
           ];
 
           options.devWorkstation = {
@@ -502,9 +508,29 @@
               # is: a host opts in from host.nix.
               visible = false;
             };
+            autocraftTaskRunner = mkOption {
+              type = types.bool;
+              # autocraft-nix builds for x86_64-linux only.
+              default = pkgs.stdenv.hostPlatform.system == "x86_64-linux";
+              defaultText = literalExpression ''pkgs.stdenv.hostPlatform.system == "x86_64-linux"'';
+              description = ''
+                Run an AutoCraft Task Runner for the primary user, with the
+                llm-agents Claude Code as its harness. It stays stopped until
+                the user logs it in to an AutoCraft server and stores a
+                Claude login (`autocraft login <url> --runner`, then
+                `autocraft harness claude --config-dir`).
+              '';
+              visible = false;
+            };
           };
 
           config = {
+            services.autocraft-task-runner = mkIf cfg.autocraftTaskRunner {
+              enable = true;
+              user = cfg.username;
+              claudePackage = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code;
+            };
+
             # The pre-provisioned identity first: a host repo keeps it as
             # secrets/key.age and every install path writes it here, so a
             # reinstall (new disk, new SSH host key) decrypts the same secrets

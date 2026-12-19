@@ -794,26 +794,6 @@
         "type": "github"
       }
     },
-    "nixos-rclone": {
-      "inputs": {
-        "flake-parts": "flake-parts_5",
-        "git-hooks-nix": "git-hooks-nix_2",
-        "nixpkgs": "nixpkgs_3"
-      },
-      "locked": {
-        "lastModified": 1797425171,
-        "narHash": "sha256-uylOO9D9vNPpOygsDusT7EOvKR0P0hl5XHPD96DP1CM=",
-        "owner": "Avunu",
-        "repo": "nixos-rclone",
-        "rev": "ad733b00edf65ee9e68c861d13c6b73060109706",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Avunu",
-        "repo": "nixos-rclone",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1794872590,
@@ -971,6 +951,26 @@
         "type": "github"
       }
     },
+    "rclone-nix": {
+      "inputs": {
+        "flake-parts": "flake-parts_5",
+        "git-hooks-nix": "git-hooks-nix_2",
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1797425171,
+        "narHash": "sha256-uylOO9D9vNPpOygsDusT7EOvKR0P0hl5XHPD96DP1CM=",
+        "owner": "Avunu",
+        "repo": "rclone-nix",
+        "rev": "ad733b00edf65ee9e68c861d13c6b73060109706",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Avunu",
+        "repo": "rclone-nix",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agenix": "agenix",
@@ -979,8 +979,8 @@
         "llm-agents": "llm-agents",
         "nixos-install-helper": "nixos-install-helper",
         "nixos-micro-desktop": "nixos-micro-desktop",
-        "nixos-rclone": "nixos-rclone",
-        "nixpkgs": "nixpkgs_4"
+        "nixpkgs": "nixpkgs_4",
+        "rclone-nix": "rclone-nix"
       }
     },
     "rust-overlay": {

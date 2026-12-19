@@ -794,26 +794,6 @@
         "type": "github"
       }
     },
-    "nixos-rclone": {
-      "inputs": {
-        "flake-parts": "flake-parts_5",
-        "git-hooks-nix": "git-hooks-nix_2",
-        "nixpkgs": "nixpkgs_3"
-      },
-      "locked": {
-        "lastModified": 1797637882,
-        "narHash": "sha256-5e7pkEZ4kEGM9TaWflGQAzCJnS13p0ydSN0MQIVWHkU=",
-        "owner": "Avunu",
-        "repo": "nixos-rclone",
-        "rev": "e1888646d906576597dfc642fc42a3ca2ddcf902",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Avunu",
-        "repo": "nixos-rclone",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1794872590,
@@ -979,8 +959,8 @@
         "llm-agents": "llm-agents",
         "nixos-install-helper": "nixos-install-helper",
         "nixos-micro-desktop": "nixos-micro-desktop",
-        "nixos-rclone": "nixos-rclone",
-        "nixpkgs": "nixpkgs_4"
+        "nixpkgs": "nixpkgs_4",
+        "rclone-nix": "rclone-nix"
       }
     },
     "rust-overlay": {
@@ -1076,6 +1056,26 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "rclone-nix": {
+      "inputs": {
+        "flake-parts": "flake-parts_5",
+        "git-hooks-nix": "git-hooks-nix_2",
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1797637882,
+        "narHash": "sha256-5e7pkEZ4kEGM9TaWflGQAzCJnS13p0ydSN0MQIVWHkU=",
+        "owner": "Avunu",
+        "repo": "rclone-nix",
+        "rev": "e1888646d906576597dfc642fc42a3ca2ddcf902",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Avunu",
+        "repo": "rclone-nix",
         "type": "github"
       }
     }

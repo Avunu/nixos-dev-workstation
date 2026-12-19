@@ -37,8 +37,8 @@
       url = "github:Avunu/nixos-micro-desktop";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixos-rclone = {
-      url = "github:Avunu/nixos-rclone";
+    rclone-nix = {
+      url = "github:Avunu/rclone-nix";
       # inputs.nixpkgs.follows = "nixpkgs";
     };
     nixos-install-helper = {
@@ -409,7 +409,7 @@
             # it out.
             inputs.determinate.nixosModules.default
             inputs.nixos-micro-desktop.nixosModules.microDesktop
-            inputs.nixos-rclone.nixosModules.default
+            inputs.rclone-nix.nixosModules.default
             inputs.agenix.nixosModules.default
             # For installHelper.flakeStyle/repo, read below. mkProject imports
             # the same file into its install systems; the module system

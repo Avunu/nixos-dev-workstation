@@ -799,11 +799,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797766928,
-        "narHash": "sha256-5g3yBeYaWZnGo4y1EfzFiF0mYOItcAKIji6RO9OEtJA=",
+        "lastModified": 1797769041,
+        "narHash": "sha256-KYtt2/5AcOMeo4PE81LfKDDgD8rj/NoEbgBjXIyTZMw=",
         "owner": "Avunu",
         "repo": "nixos-micro-desktop",
-        "rev": "5e7b4dcb1a3f281d7534a445d69b74e97b636ce3",
+        "rev": "fc69381f1a43bd26741e9e12f61d1d7fd2ffd855",
         "type": "github"
       },
       "original": {

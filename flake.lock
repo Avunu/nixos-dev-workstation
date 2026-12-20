@@ -40,6 +40,7 @@
     "autocraft-nix": {
       "inputs": {
         "autocraft": "autocraft",
+        "craft-repo-status-app": "craft-repo-status-app",
         "flake-parts": "flake-parts",
         "nix-devops": "nix-devops",
         "nixpkgs": [
@@ -48,11 +49,11 @@
         "pnpm2nix": "pnpm2nix"
       },
       "locked": {
-        "lastModified": 1797712596,
-        "narHash": "sha256-umbs6CUzDu609D7bGYduOoq5uELXz/ZJ8HcvMtYJGSI=",
+        "lastModified": 1797713557,
+        "narHash": "sha256-zkab9TehQzxyQgqsUK2ZF87OZd1GYdDOQ4h6UdS1n/I=",
         "owner": "Avunu",
         "repo": "autocraft-nix",
-        "rev": "20a9c8183897bcde01d76dfb9d3f637239817aea",
+        "rev": "87004495c4a9b8ca284cff2047fc7a9b7f501893",
         "type": "github"
       },
       "original": {
@@ -126,6 +127,23 @@
       "original": {
         "owner": "Mic92",
         "repo": "bun2nix",
+        "type": "github"
+      }
+    },
+    "craft-repo-status-app": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797557108,
+        "narHash": "sha256-ofJTlAwtf56wFXoxgef8mz8Yu325dsy3VLf0NeVVfFY=",
+        "owner": "storytold",
+        "repo": "craft-repo-status-app",
+        "rev": "f78fe9af341589544e9319284758e2815cd17802",
+        "type": "github"
+      },
+      "original": {
+        "owner": "storytold",
+        "repo": "craft-repo-status-app",
+        "rev": "f78fe9af341589544e9319284758e2815cd17802",
         "type": "github"
       }
     },
@@ -444,11 +462,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1797711969,
-        "narHash": "sha256-02lihGf7cR0gqv+EF/YLnSZeAwulLn5zSThL7uycz9Q=",
+        "lastModified": 1797765218,
+        "narHash": "sha256-8PgsEoiLdIy7XZ0ET8WMVpYt9OR8FIYdNXTB9omg9kY=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "e3ec98d645deb9761fe31e9408c88e6d692e96e5",
+        "rev": "413e23fe4d8be2d4316dfb80a2049beefc77c26a",
         "type": "github"
       },
       "original": {
@@ -958,11 +976,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1797637882,
-        "narHash": "sha256-5e7pkEZ4kEGM9TaWflGQAzCJnS13p0ydSN0MQIVWHkU=",
+        "lastModified": 1797713270,
+        "narHash": "sha256-FiOiaUHH8YShKMPXVRwgSAiE28bwj5EeRvzJ/2s5QaM=",
         "owner": "Avunu",
         "repo": "rclone-nix",
-        "rev": "e1888646d906576597dfc642fc42a3ca2ddcf902",
+        "rev": "b763b92ab3928f4a2cf7b03ae3277c1f520e855f",
         "type": "github"
       },
       "original": {

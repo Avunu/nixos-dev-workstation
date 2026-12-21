@@ -630,9 +630,9 @@
 
             microDesktop = {
               bootMode = cfg.bootMode;
-              # bootvine over the module's plymouth default.
               bootSplash = "bootvine";
               diskDevice = cfg.diskDevice;
+              enableFileIndexing = mkDefault true;
               enableSsh = true;
               enableVpn = cfg.enableVpn;
               hostName = cfg.hostName;
@@ -642,11 +642,6 @@
               sshPasswordAuth = false;
               sshRootLogin = "prohibit-password";
               stateVersion = cfg.stateVersion;
-              # Larger than microDesktop's 8 GiB default: this machine used to
-              # carry its own separate 16 GiB /var/lib/swapfile on top of the
-              # upstream partition (two redundant swap tiers). It now relies
-              # solely on microDesktop's disko-managed partition, sized to
-              # match what the swapfile used to provide.
               swapSizeGiB = cfg.swapSizeGiB;
               timeZone = cfg.timeZone;
               upgradeFlake = mkIf repoManaged config.installHelper.repo.flakeRef;
@@ -963,11 +958,6 @@
               # Remote access. A machine joins no network until someone runs
               # `tailscale up` on it (docs/remote-access.md).
               tailscale.enable = mkDefault true;
-              # enable local search for nautilus
-              gnome = {
-                localsearch.enable = mkDefault true;
-                tinysparql.enable = mkDefault true;
-              };
             };
 
             # overrides to allow rootless distrobox containers

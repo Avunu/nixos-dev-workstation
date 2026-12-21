@@ -967,7 +967,7 @@
               gnome = {
                 localsearch.enable = mkDefault true;
                 tinysparql.enable = mkDefault true;
-              }
+              };
             };
 
             # overrides to allow rootless distrobox containers

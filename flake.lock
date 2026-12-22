@@ -49,11 +49,11 @@
         "pnpm2nix": "pnpm2nix"
       },
       "locked": {
-        "lastModified": 1797867870,
-        "narHash": "sha256-hLgdrHLr0lV628OtvAh08g835U9F0dD4im4nzZAS8kI=",
+        "lastModified": 1797955350,
+        "narHash": "sha256-fUZoYdWF1W9N1+9dM4KTZmOw1BUM/keV1Ur8qaIXkMY=",
         "owner": "Avunu",
         "repo": "autocraft-nix",
-        "rev": "22467714bb8fb787d3fbf092748399b73c1d6760",
+        "rev": "8a97d52b49c98f89eeb856dd2a54dbd88c4b1a5f",
         "type": "github"
       },
       "original": {
@@ -799,11 +799,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797905499,
-        "narHash": "sha256-rgdSc3hGndoC4ghCLhamwTTpTq5ct1NiERxGNq7EQUI=",
+        "lastModified": 1797955374,
+        "narHash": "sha256-S4XlF6d4tyvMtZS6u/ky6wOOWtqoB3dSEy5hy/JDX7s=",
         "owner": "Avunu",
         "repo": "nixos-micro-desktop",
-        "rev": "f698241014a3c3c3b940bb2d40ff4c457f50294e",
+        "rev": "f824c60946a8056effdfaa68ccd5a5e1f140a0d5",
         "type": "github"
       },
       "original": {

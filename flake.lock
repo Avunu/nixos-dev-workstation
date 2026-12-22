@@ -49,11 +49,11 @@
         "pnpm2nix": "pnpm2nix"
       },
       "locked": {
-        "lastModified": 1797713557,
-        "narHash": "sha256-zkab9TehQzxyQgqsUK2ZF87OZd1GYdDOQ4h6UdS1n/I=",
+        "lastModified": 1797867870,
+        "narHash": "sha256-hLgdrHLr0lV628OtvAh08g835U9F0dD4im4nzZAS8kI=",
         "owner": "Avunu",
         "repo": "autocraft-nix",
-        "rev": "87004495c4a9b8ca284cff2047fc7a9b7f501893",
+        "rev": "22467714bb8fb787d3fbf092748399b73c1d6760",
         "type": "github"
       },
       "original": {
@@ -235,11 +235,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797487853,
-        "narHash": "sha256-VIwO+hqaTPucB9gInsZNw3VCpLr+irPc+nq6IVZhpAc=",
+        "lastModified": 1797831594,
+        "narHash": "sha256-g3pRPnE1Tp53eoaaEpDQSryDX2CSKh25rW2f+Hz+l78=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "a4a30114d91417e1cb2e211418eb8a952cbfd760",
+        "rev": "3e14a26897708a94c42a5ffdf1a5b5b20a46138f",
         "type": "github"
       },
       "original": {
@@ -462,11 +462,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1797765218,
-        "narHash": "sha256-8PgsEoiLdIy7XZ0ET8WMVpYt9OR8FIYdNXTB9omg9kY=",
+        "lastModified": 1797914558,
+        "narHash": "sha256-GfnyDbRNTTvoq4JnLSy+d3jRMTDyklHALmmctLYRoto=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "413e23fe4d8be2d4316dfb80a2049beefc77c26a",
+        "rev": "e74d995463b46319bf3099c232e768a1316e562c",
         "type": "github"
       },
       "original": {
@@ -509,11 +509,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797632324,
-        "narHash": "sha256-HwIVwzs8ANuFsAaGcwM57WBrUbihn+2dn9W8dNQxPnQ=",
+        "lastModified": 1797866554,
+        "narHash": "sha256-xcyIVSU84AVtaDZVdwW7EP3nHjduM7edQvtFaRroz6k=",
         "owner": "Avunu",
         "repo": "nix-devops",
-        "rev": "c833456d7c2e7eaee50bd76a41b3143d865a8149",
+        "rev": "dd62474cbbc6c38f528fbd97975226d65bf7ea52",
         "type": "github"
       },
       "original": {
@@ -799,11 +799,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797769041,
-        "narHash": "sha256-KYtt2/5AcOMeo4PE81LfKDDgD8rj/NoEbgBjXIyTZMw=",
+        "lastModified": 1797905499,
+        "narHash": "sha256-rgdSc3hGndoC4ghCLhamwTTpTq5ct1NiERxGNq7EQUI=",
         "owner": "Avunu",
         "repo": "nixos-micro-desktop",
-        "rev": "fc69381f1a43bd26741e9e12f61d1d7fd2ffd855",
+        "rev": "f698241014a3c3c3b940bb2d40ff4c457f50294e",
         "type": "github"
       },
       "original": {
@@ -922,11 +922,11 @@
     },
     "nixpkgs_4": {
       "locked": {
-        "lastModified": 1797189117,
-        "narHash": "sha256-vrZ57D6py3H5lm1PIVOoIsn2MKetRMkXCz/YKuyb19A=",
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "github"
       },
       "original": {
@@ -976,11 +976,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1797713270,
-        "narHash": "sha256-FiOiaUHH8YShKMPXVRwgSAiE28bwj5EeRvzJ/2s5QaM=",
+        "lastModified": 1797896953,
+        "narHash": "sha256-BdZVm0LFzp9i8WFbZZ8JjJLhqsmbHU69Et5urLOgJ3o=",
         "owner": "Avunu",
         "repo": "rclone-nix",
-        "rev": "b763b92ab3928f4a2cf7b03ae3277c1f520e855f",
+        "rev": "128147673bf84bf7225842fca204db37981b74c0",
         "type": "github"
       },
       "original": {
@@ -1009,11 +1009,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797580610,
-        "narHash": "sha256-yTvztENzFoHl44aZNdsOdNxVQ5RQfOhcO7C7+hGAviA=",
+        "lastModified": 1797842411,
+        "narHash": "sha256-8nGcDiriZBI7ROvf+UuLGXMeDtNvRxAADfAHt90TKMo=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "7fa794cf6ea35b7d64455be9972fdd967d5748d5",
+        "rev": "eb3ba250edb172dd250eb0665c8e46b39f6a7e8d",
         "type": "github"
       },
       "original": {

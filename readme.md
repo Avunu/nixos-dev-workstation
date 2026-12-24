@@ -17,8 +17,9 @@ wizard, an installer ISO and agenix.
 - **VPN**: `devWorkstation.enableVpn`, off by default, adds the NetworkManager VPN plugins.
 - **Remote access**: the Tailscale daemon, on by default. See [Remote access](docs/remote-access.md).
 - **Rakazo**: the desktop app, command-line client and Beeper connector from rakazo-nix, off until a host turns them on. See [Rakazo on a workstation](docs/rakazo.md).
-- **File sync**: the nixos-rclone module is imported, and `rclone` is installed.
+- **File sync**: the rclone-nix module is imported, and `rclone` is installed.
 - **Secrets**: agenix is imported, and its CLI is installed.
+- **AutoCraft**: an [AutoCraft Task Runner](https://github.com/Avunu/autocraft-nix#the-task-runner-nixosmodulestask-runner-servicesautocraft-task-runner) for the primary user, on by default on x86_64 (`devWorkstation.autocraftTaskRunner`). It runs AutoCraft's model calls under the user's own Claude Code login, in a sandbox, and stays stopped until the user logs it in once: `autocraft login <server-url> --runner`, approved on the dashboard's Connect page, then `autocraft harness claude --config-dir`, `autocraft doctor` and `systemctl --user start autocraft-task-runner`.
 - **Nix**: Determinate Nix, with `determinate-nixd` as the daemon. See [Determinate Nix](#determinate-nix).
 
 ## Determinate Nix

@@ -5,16 +5,16 @@ order: 11
 
 # Rakazo on a workstation
 
-Every workstation carries the desktop module of [rakazo-nix](https://github.com/Avunu/rakazo-nix), and everything in it is off. Nothing is installed or started until a host repository turns a part on in its `host.nix`. The module sets no container option, so Podman and its Docker socket stay as the workstation configures them.
+Every workstation carries the client module of [rakazo-nix](https://github.com/Avunu/rakazo-nix), and everything in it is off. Nothing is installed or started until a host repository turns a part on in its `host.nix`. The module sets no container option, so Podman and its Docker socket stay as the workstation configures them.
 
-Each part has an `enable` option under `services.rakazo-nix`:
+Each part has an `enable` option under `services.rakazo.client`:
 
 | Option | What it turns on |
 | --- | --- |
-| `services.rakazo-nix.desktop.enable` | The Rakazo desktop app, `rakazo-desktop`, with auto-update off. |
-| `services.rakazo-nix.cli.enable` | The command-line client, installed as `rakazo`. |
-| `services.rakazo-nix.connectors.beeper.enable` | A read-only bridge to your Beeper chats for bots. It needs `keyFile`. |
-| `services.rakazo-nix.connectors.beeper.tailscale.enable` | An HTTPS address for the bridge on your tailnet, through `tailscale serve`. |
+| `services.rakazo.client.desktop.enable` | The Rakazo desktop app, `rakazo-desktop`, with auto-update off. |
+| `services.rakazo.client.cli.enable` | The command-line client, installed as `rakazo`. |
+| `services.rakazo.client.connectors.beeper.enable` | A read-only bridge to your Beeper chats for bots. It needs `keyFile`. |
+| `services.rakazo.client.connectors.beeper.tailscale.enable` | An HTTPS address for the bridge on your tailnet, through `tailscale serve`. |
 
 The full list of options, with types and defaults, is in the [rakazo-nix documentation](https://github.com/Avunu/rakazo-nix/tree/main/docs/desktop).
 
@@ -24,7 +24,7 @@ Add this to the host repository's `host.nix`, then [push the change](keep-in-syn
 
 ```nix
 {
-  services.rakazo-nix = {
+  services.rakazo.client = {
     desktop.enable = true;
     cli.enable = true;
   };
@@ -39,7 +39,7 @@ The connector needs a key in a root-only file outside the Nix store. Keep it as 
 { config, ... }:
 {
   age.secrets.beeper-bridge-key.file = ./secrets/beeper-bridge-key.age;
-  services.rakazo-nix.connectors.beeper = {
+  services.rakazo.client.connectors.beeper = {
     enable = true;
     keyFile = config.age.secrets.beeper-bridge-key.path;
     tailscale.enable = true;

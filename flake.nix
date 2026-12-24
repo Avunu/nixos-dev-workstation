@@ -33,20 +33,32 @@
       url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixos-common = {
+      url = "github:Avunu/nixos-common/release";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nixos-micro-desktop = {
       url = "github:Avunu/nixos-micro-desktop";
       inputs.nixpkgs.follows = "nixpkgs";
+      # Both import its modules, and two copies would declare each option twice.
+      inputs.nixos-common.follows = "nixos-common";
     };
-    nixos-rclone = {
-      url = "github:Avunu/nixos-rclone";
-      inputs.nixpkgs.follows = "nixpkgs";
+    rclone-nix = {
+      url = "github:Avunu/rclone-nix";
+      # inputs.nixpkgs.follows = "nixpkgs";
     };
     nixos-install-helper = {
       url = "github:Avunu/nixos-install-helper";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Rakazo's desktop app, command-line client and connectors (services.rakazo.client).
     rakazo-nix = {
-      url = "github:Avunu/rakazo-nix";
+      url = "github:Avunu/rakazo-nix/release";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # The AutoCraft Task Runner (services.autocraft-task-runner).
+    autocraft-nix = {
+      url = "github:Avunu/autocraft-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -271,18 +283,6 @@
             ''
           );
 
-          # config.nix.package rather than pkgs.nix in both scripts below: it is
-          # the Nix the daemon is running (Determinate Nix), not nixpkgs'.
-          devShellInit = pkgs.writeShellApplication {
-            name = "devsh";
-            runtimeInputs = [
-              config.nix.package
-            ];
-            text = ''
-              nix develop --no-pure-eval
-            '';
-          };
-
           editRcloneConfig = pkgs.writeShellApplication {
             name = "edit-rclone-config";
             runtimeInputs = with pkgs; [
@@ -384,6 +384,8 @@
             '';
           };
 
+          # config.nix.package, not pkgs.nix: the Nix the daemon is running (Determinate
+          # Nix), not nixpkgs'.
           systemOptimize = pkgs.writeShellApplication {
             name = "system-optimize";
             runtimeInputs = [
@@ -407,17 +409,19 @@
             # nix.custom.conf, which it includes. `determinate.enable = false` backs
             # it out.
             inputs.determinate.nixosModules.default
+            inputs.nixos-common.nixosModules.default
             inputs.nixos-micro-desktop.nixosModules.microDesktop
-            inputs.nixos-rclone.nixosModules.default
+            inputs.rclone-nix.nixosModules.default
             inputs.agenix.nixosModules.default
             # Rakazo's desktop app, command-line client, connectors and meeting
             # transcription, all off until a host repository turns them on under
-            # services.rakazo-nix (docs/rakazo.md). It sets no container option.
-            inputs.rakazo-nix.nixosModules.desktop
+            # services.rakazo.client (docs/rakazo.md). It sets no container option.
+            inputs.rakazo-nix.nixosModules.client
             # For installHelper.flakeStyle/repo, read below. mkProject imports
             # the same file into its install systems; the module system
             # de-duplicates it by path.
             inputs.nixos-install-helper.nixosModules.installHelper
+            inputs.autocraft-nix.nixosModules.task-runner
           ];
 
           options.devWorkstation = {
@@ -492,9 +496,47 @@
               default = false;
               description = "Enable VPN support";
             };
+            windowManager = mkOption {
+              type = types.nullOr (
+                types.enum [
+                  "niri"
+                  "umbriel"
+                ]
+              );
+              default = null;
+              description = ''
+                The window manager the Noctalia shell runs on, passed to
+                microDesktop.windowManager. `null` (the default) is umbriel,
+                the compositor Noctalia is built for. `niri` runs it on niri
+                with the Noctalia keybinds.
+              '';
+              # Hidden from the installer wizard, as microDesktop.windowManager
+              # is: a host opts in from host.nix.
+              visible = false;
+            };
+            autocraftTaskRunner = mkOption {
+              type = types.bool;
+              # autocraft-nix builds for x86_64-linux only.
+              default = pkgs.stdenv.hostPlatform.system == "x86_64-linux";
+              defaultText = literalExpression ''pkgs.stdenv.hostPlatform.system == "x86_64-linux"'';
+              description = ''
+                Run an AutoCraft Task Runner for the primary user, with the
+                llm-agents Claude Code as its harness. It stays stopped until
+                the user logs it in to an AutoCraft server and stores a
+                Claude login (`autocraft login <url> --runner`, then
+                `autocraft harness claude --config-dir`).
+              '';
+              visible = false;
+            };
           };
 
           config = {
+            services.autocraft-task-runner = mkIf cfg.autocraftTaskRunner {
+              enable = true;
+              user = cfg.username;
+              claudePackage = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code;
+            };
+
             # The pre-provisioned identity first: a host repo keeps it as
             # secrets/key.age and every install path writes it here, so a
             # reinstall (new disk, new SSH host key) decrypts the same secrets
@@ -592,11 +634,31 @@
               })
             ];
 
+            # Python, Node, direnv, `devsh` and the usual commands.
+            nixosCommon.devTools = {
+              enable = true;
+              containers = true;
+              node.package = pkgs.nodejs_26;
+              python.packages =
+                ps: with ps; [
+                  cffi
+                  installer
+                  pkgconfig
+                  poetry-core
+                  pycparser
+                  ruff
+                  setuptools
+                  ty
+                  uv
+                  wheel
+                ];
+            };
+
             microDesktop = {
               bootMode = cfg.bootMode;
-              # bootvine over the module's plymouth default.
               bootSplash = "bootvine";
               diskDevice = cfg.diskDevice;
+              enableFileIndexing = mkDefault true;
               enableSsh = true;
               enableVpn = cfg.enableVpn;
               hostName = cfg.hostName;
@@ -606,15 +668,11 @@
               sshPasswordAuth = false;
               sshRootLogin = "prohibit-password";
               stateVersion = cfg.stateVersion;
-              # Larger than microDesktop's 8 GiB default: this machine used to
-              # carry its own separate 16 GiB /var/lib/swapfile on top of the
-              # upstream partition (two redundant swap tiers). It now relies
-              # solely on microDesktop's disko-managed partition, sized to
-              # match what the swapfile used to provide.
               swapSizeGiB = cfg.swapSizeGiB;
               timeZone = cfg.timeZone;
               upgradeFlake = mkIf repoManaged config.installHelper.repo.flakeRef;
               username = cfg.username;
+              windowManager = cfg.windowManager;
             };
 
             boot = {
@@ -648,26 +706,10 @@
                   inputs.llm-agents.packages.${system}.opencode2-desktop
                   claudeDesktop
                   customDistroIcon
-                  devShellInit
                   editRcloneConfig
                   obsidianWrapped
                   systemOptimize
                   # globalNpmTools
-                  (python3.withPackages (
-                    ps: with ps; [
-                      cffi
-                      installer
-                      isort
-                      pkgconfig
-                      poetry-core
-                      pycparser
-                      ruff
-                      setuptools
-                      ty
-                      uv
-                      wheel
-                    ]
-                  ))
                   [
                     age
                     age-plugin-yubikey
@@ -675,26 +717,22 @@
                     baobab
                     beeper
                     bitwarden-desktop
-                    bun
                     cacert
                     cloudflared
                     coreutils
                     curtail
                     dmidecode
                     dnslookup
-                    docker-compose
                     file
                     findutils
                     firefox
-                    gh
                     gimp
-                    git
+                    git-lfs
                     github-desktop
                     gnome-disk-utility
                     gnome-logs
                     gnome-text-editor
                     gnugrep
-                    gnumake
                     gnused
                     google-chrome
                     gthumb
@@ -703,10 +741,8 @@
                     killall
                     libreoffice-stable
                     msedit
-                    nirimod
+                    # nirimod
                     nixd
-                    nixfmt
-                    nodejs_26
                     nushell
                     openlogi
                     openssl
@@ -715,15 +751,13 @@
                     pciutils
                     pcsc-tools
                     pkg-config
-                    podman-compose
                     podman-desktop
                     powershell
                     pre-commit
-                    prek
                     rclone
                     remmina
                     ripgrep
-                    rustdesk
+                    rustdesk-flutter
                     scrcpy
                     screen
                     service-wrapper
@@ -749,36 +783,10 @@
 
             programs = {
               appimage.enable = true;
-              direnv = {
-                enable = true;
-                angrr = {
-                  autoUse = true;
-                  enable = true;
-                };
-                nix-direnv.enable = true;
-                enableBashIntegration = true;
-                # nix-direnv 3.2.0 bug (nix-community/nix-direnv#786): the
-                # cached-shell path calls _nix_refresh_gcroots, whose
-                # `touch -h .direnv/flake-profile-*` glob also matches
-                # flake-profile-<hash>.rc — the file use_flake watch_file()s.
-                # Every load then invalidates every other consumer of the same
-                # .envrc (extra terminals, `direnv exec`, the VS Code direnv
-                # extension), which re-evaluate and touch it again, without
-                # end. Fixed on master (#790, "Don't refresh gcroots"), not
-                # yet released. Redefining the function after nix-direnv is
-                # sourced is enough; angrr (above) keeps the GC roots alive.
-                # Remove once nixpkgs ships a nix-direnv newer than 3.2.0.
-                # (Patching the package instead does not work: its direnvrc is
-                # resholved before patchPhase sees it, so the hunks miss.)
-                direnvrcExtra = ''
-                  _nix_refresh_gcroots() { :; }
-                '';
-              };
               fuse = {
                 enable = true;
               };
               git = {
-                enable = true;
                 config.safe.directory = [ "/etc/nixos" ];
               };
               mosh = {

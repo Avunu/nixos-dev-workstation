@@ -28,6 +28,7 @@ Each machine also has its own host repository, private by default. The repositor
 - [Read-only token](rotate-token.md): Add a read-only GitHub token to a host repository, rotate it, and get a machine without one back into sync.
 - [Settings](settings.md): Reference for the devWorkstation settings in a host repository, with the type, default and meaning of each key.
 - [Outputs and variables](outputs.md): Reference for the flake outputs of a host repository, the commands behind them, and the environment variables the installer reads.
+- [Rakazo on a workstation](rakazo.md): Turn on the Rakazo desktop app, command-line client and Beeper connector from a host repository.
 - [Troubleshooting](troubleshooting.md): Symptoms you may meet while installing or keeping a host repository, with the cause and the page that fixes each one.
 
 ## Scope

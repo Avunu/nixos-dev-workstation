@@ -33,9 +33,15 @@
       url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixos-common = {
+      url = "github:Avunu/nixos-common/release";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nixos-micro-desktop = {
       url = "github:Avunu/nixos-micro-desktop";
       inputs.nixpkgs.follows = "nixpkgs";
+      # Both import its modules, and two copies would declare each option twice.
+      inputs.nixos-common.follows = "nixos-common";
     };
     rclone-nix = {
       url = "github:Avunu/rclone-nix";
@@ -272,18 +278,6 @@
             ''
           );
 
-          # config.nix.package rather than pkgs.nix in both scripts below: it is
-          # the Nix the daemon is running (Determinate Nix), not nixpkgs'.
-          devShellInit = pkgs.writeShellApplication {
-            name = "devsh";
-            runtimeInputs = [
-              config.nix.package
-            ];
-            text = ''
-              nix develop --no-pure-eval
-            '';
-          };
-
           editRcloneConfig = pkgs.writeShellApplication {
             name = "edit-rclone-config";
             runtimeInputs = with pkgs; [
@@ -385,6 +379,8 @@
             '';
           };
 
+          # config.nix.package, not pkgs.nix: the Nix the daemon is running (Determinate
+          # Nix), not nixpkgs'.
           systemOptimize = pkgs.writeShellApplication {
             name = "system-optimize";
             runtimeInputs = [
@@ -408,6 +404,7 @@
             # nix.custom.conf, which it includes. `determinate.enable = false` backs
             # it out.
             inputs.determinate.nixosModules.default
+            inputs.nixos-common.nixosModules.default
             inputs.nixos-micro-desktop.nixosModules.microDesktop
             inputs.rclone-nix.nixosModules.default
             inputs.agenix.nixosModules.default
@@ -628,6 +625,26 @@
               })
             ];
 
+            # Python, Node, direnv, `devsh` and the usual commands.
+            nixosCommon.devTools = {
+              enable = true;
+              containers = true;
+              node.package = pkgs.nodejs_26;
+              python.packages =
+                ps: with ps; [
+                  cffi
+                  installer
+                  pkgconfig
+                  poetry-core
+                  pycparser
+                  ruff
+                  setuptools
+                  ty
+                  uv
+                  wheel
+                ];
+            };
+
             microDesktop = {
               bootMode = cfg.bootMode;
               bootSplash = "bootvine";
@@ -680,26 +697,10 @@
                   inputs.llm-agents.packages.${system}.opencode2-desktop
                   claudeDesktop
                   customDistroIcon
-                  devShellInit
                   editRcloneConfig
                   obsidianWrapped
                   systemOptimize
                   # globalNpmTools
-                  (python3.withPackages (
-                    ps: with ps; [
-                      cffi
-                      installer
-                      isort
-                      pkgconfig
-                      poetry-core
-                      pycparser
-                      ruff
-                      setuptools
-                      ty
-                      uv
-                      wheel
-                    ]
-                  ))
                   [
                     age
                     age-plugin-yubikey
@@ -707,27 +708,22 @@
                     baobab
                     beeper
                     bitwarden-desktop
-                    bun
                     cacert
                     cloudflared
                     coreutils
                     curtail
                     dmidecode
                     dnslookup
-                    docker-compose
                     file
                     findutils
                     firefox
-                    gh
                     gimp
-                    git
                     git-lfs
                     github-desktop
                     gnome-disk-utility
                     gnome-logs
                     gnome-text-editor
                     gnugrep
-                    gnumake
                     gnused
                     google-chrome
                     gthumb
@@ -738,8 +734,6 @@
                     msedit
                     # nirimod
                     nixd
-                    nixfmt
-                    nodejs_26
                     nushell
                     openlogi
                     openssl
@@ -748,11 +742,9 @@
                     pciutils
                     pcsc-tools
                     pkg-config
-                    podman-compose
                     podman-desktop
                     powershell
                     pre-commit
-                    prek
                     rclone
                     remmina
                     ripgrep
@@ -782,36 +774,10 @@
 
             programs = {
               appimage.enable = true;
-              direnv = {
-                enable = true;
-                angrr = {
-                  autoUse = true;
-                  enable = true;
-                };
-                nix-direnv.enable = true;
-                enableBashIntegration = true;
-                # nix-direnv 3.2.0 bug (nix-community/nix-direnv#786): the
-                # cached-shell path calls _nix_refresh_gcroots, whose
-                # `touch -h .direnv/flake-profile-*` glob also matches
-                # flake-profile-<hash>.rc — the file use_flake watch_file()s.
-                # Every load then invalidates every other consumer of the same
-                # .envrc (extra terminals, `direnv exec`, the VS Code direnv
-                # extension), which re-evaluate and touch it again, without
-                # end. Fixed on master (#790, "Don't refresh gcroots"), not
-                # yet released. Redefining the function after nix-direnv is
-                # sourced is enough; angrr (above) keeps the GC roots alive.
-                # Remove once nixpkgs ships a nix-direnv newer than 3.2.0.
-                # (Patching the package instead does not work: its direnvrc is
-                # resholved before patchPhase sees it, so the hunks miss.)
-                direnvrcExtra = ''
-                  _nix_refresh_gcroots() { :; }
-                '';
-              };
               fuse = {
                 enable = true;
               };
               git = {
-                enable = true;
                 config.safe.directory = [ "/etc/nixos" ];
               };
               mosh = {

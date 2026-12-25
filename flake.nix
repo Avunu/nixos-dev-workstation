@@ -277,6 +277,15 @@
               inherit (base) meta;
             };
 
+          # One Noctalia plugin from ./noctalia-plugins, at the path a `path` plugin
+          # source reads: /run/current-system/sw/share/noctalia-plugins.
+          noctaliaPlugin =
+            name:
+            pkgs.runCommand "noctalia-plugin-${name}" { } ''
+              mkdir -p $out/share/noctalia-plugins
+              cp -r ${./noctalia-plugins + "/${name}"} $out/share/noctalia-plugins/${name}
+            '';
+
           customDistroIcon = (
             pkgs.runCommand "custom-distro-icon" { } ''
               install -D ${./logo.svg} $out/share/icons/hicolor/scalable/apps/distributor-logo.svg
@@ -690,6 +699,8 @@
             };
 
             environment = {
+              # Only some share/ folders reach /run/current-system/sw by default.
+              pathsToLink = [ "/share/noctalia-plugins" ];
               sessionVariables = {
                 PATH = [ "$HOME/.local/bin" ];
               };
@@ -775,6 +786,12 @@
                     wl-mirror
                     yubioath-flutter
                   ]
+                  # The bar button for rakazo-nix's meeting-record. hiPrio: the rakazo-nix
+                  # releases that still ship their own copy of it must not collide.
+                  (lib.optional (
+                    config.services.rakazo.client.meetings.enable
+                    && config.services.rakazo.client.meetings.recorder.enable
+                  ) (lib.hiPrio (noctaliaPlugin "meeting-recorder")))
                   cfg.extraPackages
                 ];
             };

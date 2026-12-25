@@ -16,6 +16,7 @@ wizard, an installer ISO and agenix.
 - **SSH**: `SSH_AUTH_SOCK` points at `~/.bitwarden-ssh-agent.sock`, and the Bitwarden desktop app is installed.
 - **VPN**: `devWorkstation.enableVpn`, off by default, adds the NetworkManager VPN plugins.
 - **Remote access**: the Tailscale daemon, on by default. See [Remote access](docs/remote-access.md).
+- **Noctalia plugins**: the workstation's own, in `noctalia-plugins/`, linked at `/run/current-system/sw/share/noctalia-plugins`. Today that is the [meeting recorder](docs/rakazo.md#turn-on-meeting-recording) bar button, installed when meeting recording is on.
 - **Rakazo**: the desktop app, command-line client and Beeper connector from rakazo-nix, off until a host turns them on. See [Rakazo on a workstation](docs/rakazo.md).
 - **File sync**: the rclone-nix module is imported, and `rclone` is installed.
 - **Secrets**: agenix is imported, and its CLI is installed.
@@ -38,6 +39,7 @@ The module imports Determinate's NixOS module, so every machine runs [Determinat
 | `flake.nix` | The `devWorkstation` module, `lib.mkHost`, the installer artifacts and the `nix run` apps |
 | `flake.lock` | The pinned versions of the flake inputs |
 | `global-npm-tools/` | npm manifests for the `globalNpmTools` package in `flake.nix`. The package is defined there but not installed |
+| `noctalia-plugins/` | The workstation's Noctalia plugins, one directory each |
 | `logo.svg`, `logo.png` | `logo.svg` is the distributor icon. `logo.png` is set as `boot.plymouth.logo`. The NixOS Plymouth module reads it only when Plymouth is enabled, and nixos-micro-desktop enables Plymouth by default when `microDesktop.bootSplash` is `plymouth`. This flake sets `bootvine`, so Plymouth is off |
 | `docs/` | The documentation pages, linked above |
 | `.github/` | `dependabot.yml`, which sets weekly Dependabot updates for the flake inputs, GitHub Actions and `global-npm-tools/` |

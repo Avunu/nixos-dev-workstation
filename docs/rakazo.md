@@ -1,5 +1,5 @@
 ---
-description: Turn on the Rakazo desktop app, command-line client and Beeper connector on a workstation from its host repository.
+description: Turn on the Rakazo desktop app, command-line client, Beeper connector and meeting recording on a workstation from its host repository.
 order: 11
 ---
 
@@ -15,6 +15,7 @@ Each part has an `enable` option under `services.rakazo.client`:
 | `services.rakazo.client.cli.enable` | The command-line client, installed as `rakazo`. |
 | `services.rakazo.client.connectors.beeper.enable` | A read-only bridge to your Beeper chats for bots. It needs `keyFile`. |
 | `services.rakazo.client.connectors.beeper.tailscale.enable` | An HTTPS address for the bridge on your tailnet, through `tailscale serve`. |
+| `services.rakazo.client.meetings.enable` | Local meeting recording and transcription. It needs `user`. |
 
 The full list of options, with types and defaults, is in the [rakazo-nix documentation](https://github.com/Avunu/rakazo-nix/tree/main/docs/desktop).
 
@@ -30,6 +31,30 @@ Add this to the host repository's `host.nix`, then [push the change](keep-in-syn
   };
 }
 ```
+
+## Turn on meeting recording
+
+Set `user` to the account that records:
+
+```nix
+{
+  services.rakazo.client.meetings = {
+    enable = true;
+    user = "<USERNAME>";
+  };
+}
+```
+
+With the recorder on (`recorder.enable`, the default), the workstation also installs a Noctalia bar button for it. After the machine has applied the change, add the workstation's plugins to Noctalia and enable the button, once:
+
+```bash
+noctalia msg plugins source add workstation path /run/current-system/sw/share/noctalia-plugins
+noctalia msg plugins enable rakazo/meeting-recorder
+```
+
+A machine that already has a source for that folder, under the name `meetings`, can keep it.
+
+Then add the widget in Settings → Bar. Click it to start or stop a recording: it turns red with a timer. Right-click opens the transcripts folder. The recordings, transcripts and other options are described in [rakazo-nix's meetings page](https://github.com/Avunu/rakazo-nix/blob/main/docs/desktop/meetings.md).
 
 ## Turn on the Beeper connector
 

@@ -785,11 +785,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798603979,
-        "narHash": "sha256-uYNxu3HWOX0GzMJNvDzgvmCrnIJzj2/y29p1T5or6q0=",
+        "lastModified": 1798655651,
+        "narHash": "sha256-nb6QxzuqyErWt8hbcDYg0xcRVZFnga/LR2e6NW+ubPo=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "d4e4fd67b8c300be9b78c478fc98297132bc0f2f",
+        "rev": "3ac1f71c76de425ae1849ceb278f9b54c829af8e",
         "type": "github"
       },
       "original": {
@@ -1344,11 +1344,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1798642827,
-        "narHash": "sha256-HB6yBTGmPCVbcuaITlzY2IzDeyIdUsKcQXoPR8xGjAs=",
+        "lastModified": 1798656132,
+        "narHash": "sha256-A902akWVPMZtJ1x6y06nzXCmXT2kdJg0XgKjycBnRS0=",
         "owner": "Avunu",
         "repo": "nixos-micro-desktop",
-        "rev": "aaa506351d97f0c24fb77cca8d1ecb77fcbaf6ce",
+        "rev": "9fe634a7e4e4c1e11829228678c4b4df63793274",
         "type": "github"
       },
       "original": {

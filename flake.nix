@@ -668,6 +668,7 @@
               bootSplash = "bootvine";
               diskDevice = cfg.diskDevice;
               enableFileIndexing = mkDefault true;
+              enablePackageKit = false;
               enableSsh = true;
               enableVpn = cfg.enableVpn;
               hostName = cfg.hostName;

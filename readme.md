@@ -40,6 +40,7 @@ The module imports Determinate's NixOS module, so every machine runs [Determinat
 | `flake.lock` | The pinned versions of the flake inputs |
 | `global-npm-tools/` | npm manifests for the `globalNpmTools` package in `flake.nix`. The package is defined there but not installed |
 | `noctalia-plugins/` | The workstation's Noctalia plugins, one directory each |
+| `scripts/` | The `update-flake` and `update-repos` commands, installed by the `devWorkstation` module. See [Development](#development) |
 | `logo.svg`, `logo.png` | `logo.svg` is the distributor icon. `logo.png` is set as `boot.plymouth.logo`. The NixOS Plymouth module reads it only when Plymouth is enabled, and nixos-micro-desktop enables Plymouth by default when `microDesktop.bootSplash` is `plymouth`. This flake sets `bootvine`, so Plymouth is off |
 | `docs/` | The documentation pages, linked above |
 | `.github/` | `dependabot.yml`, which sets weekly Dependabot updates for the flake inputs, GitHub Actions and `global-npm-tools/` |
@@ -51,7 +52,12 @@ The module imports Determinate's NixOS module, so every machine runs [Determinat
 
 ## Development
 
-`nix develop`, or direnv with `.envrc`, opens a shell with `mcp-nixos` and `update-flake`. `update-flake` pulls, runs `nix flake update`, commits `flake.lock` as `chore: update flake`, and pushes.
+`nix develop`, or direnv with `.envrc`, opens a shell with `mcp-nixos`.
+
+Every machine built from this flake also has two commands on its `PATH`, from `scripts/`:
+
+- `update-flake`, run in any flake project, runs `nix flake update` and commits `flake.lock` as `chore: update flake`, then pushes. `-m MESSAGE` changes the commit message and `--no-push` stops after the commit. It refuses to start with uncommitted changes. If the branch has diverged from its upstream, its local commits are rebased onto it. A conflict in `flake.lock` keeps upstream's copy, because the lock is regenerated anyway. Any other conflict aborts the rebase and leaves the branch as it was. A rejected push is retried once.
+- `update-repos`, run in any directory, fetches and fast-forwards every clean repository beneath it, skipping dirty ones and any inside `node_modules`, `.venv` or `.devenv`.
 
 ## License
 

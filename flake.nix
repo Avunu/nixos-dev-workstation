@@ -127,15 +127,6 @@
         in
         {
           default = pkgs.mkShell {
-            nativeBuildInputs = [
-              (pkgs.writeShellScriptBin "update-flake" ''
-                git pull
-                nix flake update
-                git add flake.lock
-                git commit -m "chore: update flake"
-                git push
-              '')
-            ];
             packages = [
               pkgs.mcp-nixos
             ];
@@ -408,6 +399,29 @@
               rm -rf ~/.cache/nix-eval-cache
               sudo nix-store --optimize
             '';
+          };
+
+          # Both run from any project or directory, so they are installed on
+          # every machine rather than in one dev shell. The logic lives in
+          # scripts/ as plain shell; writeShellApplication puts the runtime
+          # tools on PATH and runs shellcheck over it when the system builds.
+          updateFlake = pkgs.writeShellApplication {
+            name = "update-flake";
+            runtimeInputs = [
+              config.nix.package
+              pkgs.coreutils
+              pkgs.git
+            ];
+            text = builtins.readFile ./scripts/update-flake.sh;
+          };
+
+          updateRepos = pkgs.writeShellApplication {
+            name = "update-repos";
+            runtimeInputs = [
+              pkgs.findutils
+              pkgs.git
+            ];
+            text = builtins.readFile ./scripts/update-repos.sh;
           };
         in
         {
@@ -721,6 +735,8 @@
                   editRcloneConfig
                   obsidianWrapped
                   systemOptimize
+                  updateFlake
+                  updateRepos
                   # globalNpmTools
                   [
                     age

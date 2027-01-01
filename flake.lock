@@ -23,6 +23,7 @@
     "agenix_2": {
       "inputs": {
         "nixpkgs": [
+          "nixos-micro-desktop",
           "nixos-common",
           "nixpkgs"
         ]
@@ -304,48 +305,6 @@
     "disko": {
       "inputs": {
         "nixpkgs": [
-          "nixos-common",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797949780,
-        "narHash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w=",
-        "owner": "nix-community",
-        "repo": "disko",
-        "rev": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "disko",
-        "type": "github"
-      }
-    },
-    "disko_2": {
-      "inputs": {
-        "nixpkgs": [
-          "nixos-install-helper",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797949780,
-        "narHash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w=",
-        "owner": "nix-community",
-        "repo": "disko",
-        "rev": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "disko",
-        "type": "github"
-      }
-    },
-    "disko_3": {
-      "inputs": {
-        "nixpkgs": [
           "nixos-micro-desktop",
           "nixpkgs"
         ]
@@ -381,6 +340,20 @@
       }
     },
     "flake-compat_2": {
+      "locked": {
+        "lastModified": 1696426674,
+        "narHash": "sha256-kvjfFW7WAETZlt09AgDn1MrtKzP7t90Vf7vypd3OL1U=",
+        "rev": "0f9255e01c2351cc7d116c072cb317785dd33b33",
+        "revCount": 57,
+        "type": "tarball",
+        "url": "https://api.flakehub.com/f/pinned/edolstra/flake-compat/1.0.1/018afb31-abd1-7bff-a5e4-cff7e18efb7a/source.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://flakehub.com/f/edolstra/flake-compat/1.tar.gz"
+      }
+    },
+    "flake-compat_3": {
       "flake": false,
       "locked": {
         "lastModified": 1767039857,
@@ -394,20 +367,6 @@
         "owner": "NixOS",
         "repo": "flake-compat",
         "type": "github"
-      }
-    },
-    "flake-compat_3": {
-      "locked": {
-        "lastModified": 1696426674,
-        "narHash": "sha256-kvjfFW7WAETZlt09AgDn1MrtKzP7t90Vf7vypd3OL1U=",
-        "rev": "0f9255e01c2351cc7d116c072cb317785dd33b33",
-        "revCount": 57,
-        "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/edolstra/flake-compat/1.0.1/018afb31-abd1-7bff-a5e4-cff7e18efb7a/source.tar.gz"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://flakehub.com/f/edolstra/flake-compat/1.tar.gz"
       }
     },
     "flake-compat_4": {
@@ -523,10 +482,7 @@
     },
     "flake-parts_4": {
       "inputs": {
-        "nixpkgs-lib": [
-          "nixos-common",
-          "nixpkgs"
-        ]
+        "nixpkgs-lib": "nixpkgs-lib"
       },
       "locked": {
         "lastModified": 1796169493,
@@ -544,7 +500,11 @@
     },
     "flake-parts_5": {
       "inputs": {
-        "nixpkgs-lib": "nixpkgs-lib"
+        "nixpkgs-lib": [
+          "nixos-micro-desktop",
+          "nixos-common",
+          "nixpkgs"
+        ]
       },
       "locked": {
         "lastModified": 1796169493,
@@ -728,6 +688,7 @@
       "inputs": {
         "crane": "crane",
         "nixpkgs": [
+          "nixos-micro-desktop",
           "nixos-common",
           "nixpkgs"
         ],
@@ -849,10 +810,12 @@
     "nix-devops_2": {
       "inputs": {
         "flake-parts": [
+          "nixos-micro-desktop",
           "nixos-common",
           "flake-parts"
         ],
         "nixpkgs": [
+          "nixos-micro-desktop",
           "nixos-common",
           "nixpkgs"
         ]
@@ -901,7 +864,7 @@
     "nix-packagekit": {
       "inputs": {
         "bombon": "bombon",
-        "flake-parts": "flake-parts_5",
+        "flake-parts": "flake-parts_4",
         "nix-search": "nix-search",
         "nixpkgs": [
           "nixos-micro-desktop",
@@ -925,7 +888,7 @@
     },
     "nix-search": {
       "inputs": {
-        "flake-compat": "flake-compat_3",
+        "flake-compat": "flake-compat_2",
         "flake-utils": "flake-utils",
         "nixpkgs": [
           "nixos-micro-desktop",
@@ -944,51 +907,6 @@
       "original": {
         "owner": "diamondburned",
         "repo": "nix-search",
-        "type": "github"
-      }
-    },
-    "nix-vm-test": {
-      "inputs": {
-        "nixpkgs": [
-          "nixos-install-helper",
-          "nixos-anywhere",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795035975,
-        "narHash": "sha256-MxBdo6y0i2s/C+FBL6bkr4NL3hVw4iurYqF0Ysohydc=",
-        "owner": "numtide",
-        "repo": "nix-vm-test",
-        "rev": "b700f8ab0c3d6d7288a043ee2a1ec73f5a4c5970",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "nix-vm-test",
-        "type": "github"
-      }
-    },
-    "nix-vm-test_2": {
-      "inputs": {
-        "nixpkgs": [
-          "nixos-micro-desktop",
-          "nixos-install-helper",
-          "nixos-anywhere",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795035975,
-        "narHash": "sha256-MxBdo6y0i2s/C+FBL6bkr4NL3hVw4iurYqF0Ysohydc=",
-        "owner": "numtide",
-        "repo": "nix-vm-test",
-        "rev": "b700f8ab0c3d6d7288a043ee2a1ec73f5a4c5970",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "nix-vm-test",
         "type": "github"
       }
     },
@@ -1050,7 +968,7 @@
           "devenv",
           "nixpkgs"
         ],
-        "treefmt-nix": "treefmt-nix_3"
+        "treefmt-nix": "treefmt-nix"
       },
       "locked": {
         "lastModified": 1792826393,
@@ -1069,20 +987,29 @@
     "nixos-anywhere": {
       "inputs": {
         "disko": [
-          "nixos-install-helper",
+          "nixos-micro-desktop",
+          "nixos-common",
           "disko"
         ],
-        "nix-vm-test": "nix-vm-test",
+        "nix-vm-test": [
+          "nixos-micro-desktop",
+          "nixos-common"
+        ],
         "nixos-images": "nixos-images",
         "nixos-stable": [
-          "nixos-install-helper",
+          "nixos-micro-desktop",
+          "nixos-common",
           "nixpkgs"
         ],
         "nixpkgs": [
-          "nixos-install-helper",
+          "nixos-micro-desktop",
+          "nixos-common",
           "nixpkgs"
         ],
-        "treefmt-nix": "treefmt-nix"
+        "treefmt-nix": [
+          "nixos-micro-desktop",
+          "nixos-common"
+        ]
       },
       "locked": {
         "lastModified": 1798010180,
@@ -1098,58 +1025,28 @@
         "type": "github"
       }
     },
-    "nixos-anywhere_2": {
-      "inputs": {
-        "disko": [
-          "nixos-micro-desktop",
-          "nixos-install-helper",
-          "disko"
-        ],
-        "nix-vm-test": "nix-vm-test_2",
-        "nixos-images": "nixos-images_2",
-        "nixos-stable": [
-          "nixos-micro-desktop",
-          "nixos-install-helper",
-          "nixpkgs"
-        ],
-        "nixpkgs": [
-          "nixos-micro-desktop",
-          "nixos-install-helper",
-          "nixpkgs"
-        ],
-        "treefmt-nix": "treefmt-nix_2"
-      },
-      "locked": {
-        "lastModified": 1797405425,
-        "narHash": "sha256-gT0IUHEPXhXqK5M9vVhPyWyGTZBcbqvSqCPDJ0CNzbU=",
-        "owner": "nix-community",
-        "repo": "nixos-anywhere",
-        "rev": "d4613c2d04de3d3e0208f8dc1fcbdd0b655b3d4a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "nixos-anywhere",
-        "type": "github"
-      }
-    },
     "nixos-common": {
       "inputs": {
         "agenix": "agenix_2",
-        "disko": "disko",
-        "flake-parts": "flake-parts_4",
+        "disko": [
+          "nixos-micro-desktop",
+          "disko"
+        ],
+        "flake-parts": "flake-parts_5",
         "lanzaboote": "lanzaboote",
         "nix-devops": "nix-devops_2",
+        "nixos-anywhere": "nixos-anywhere",
         "nixpkgs": [
+          "nixos-micro-desktop",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1798561963,
-        "narHash": "sha256-Jv5HgopSZbszubVarYzJHr9lQEkl49ZSgmns+o3OGmY=",
+        "lastModified": 1798838978,
+        "narHash": "sha256-8wLlXT7OOuY/ySrhTpq2ngugyhBbpJRkIGZJcavnsYc=",
         "owner": "Avunu",
         "repo": "nixos-common",
-        "rev": "3e6352db7c704c78e8eef93efde2a65870734277",
+        "rev": "a7103201ee9ab9ce4c663f2a2f3cdc05fd6f85a1",
         "type": "github"
       },
       "original": {
@@ -1160,40 +1057,6 @@
       }
     },
     "nixos-common_2": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1798216945,
-        "narHash": "sha256-isFX81BjbCf2tVVwm/yPziBE2AvD2uwMQn79WQWHITQ=",
-        "owner": "Avunu",
-        "repo": "nixos-common",
-        "rev": "76cd8d2c90936b9b1d41154932ebd01c596c93a8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Avunu",
-        "ref": "release",
-        "repo": "nixos-common",
-        "type": "github"
-      }
-    },
-    "nixos-common_3": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1798125751,
-        "narHash": "sha256-1UEHV2z/baSnyLec3PHnAyjpJOZBVY7Lvl1IXAlS3Lk=",
-        "owner": "Avunu",
-        "repo": "nixos-common",
-        "rev": "cc36e27d6b19f3935b4805fd0f95b1d641e53754",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Avunu",
-        "ref": "release",
-        "repo": "nixos-common",
-        "type": "github"
-      }
-    },
-    "nixos-common_4": {
       "inputs": {
         "flake-parts": [
           "rakazo-nix",
@@ -1227,12 +1090,14 @@
     "nixos-images": {
       "inputs": {
         "nixos-stable": [
-          "nixos-install-helper",
+          "nixos-micro-desktop",
+          "nixos-common",
           "nixos-anywhere",
           "nixos-stable"
         ],
         "nixos-unstable": [
-          "nixos-install-helper",
+          "nixos-micro-desktop",
+          "nixos-common",
           "nixos-anywhere",
           "nixpkgs"
         ]
@@ -1251,104 +1116,22 @@
         "type": "github"
       }
     },
-    "nixos-images_2": {
-      "inputs": {
-        "nixos-stable": [
-          "nixos-micro-desktop",
-          "nixos-install-helper",
-          "nixos-anywhere",
-          "nixos-stable"
-        ],
-        "nixos-unstable": [
-          "nixos-micro-desktop",
-          "nixos-install-helper",
-          "nixos-anywhere",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796898891,
-        "narHash": "sha256-+3R/dcKvOxcIG5/i14WzNcYpFzpGf+DBfeZVMrcwpSQ=",
-        "owner": "nix-community",
-        "repo": "nixos-images",
-        "rev": "08e4eca31161dd0b3006f2106f71b86af88c2d9e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "nixos-images",
-        "type": "github"
-      }
-    },
-    "nixos-install-helper": {
-      "inputs": {
-        "disko": "disko_2",
-        "nixos-anywhere": "nixos-anywhere",
-        "nixos-common": "nixos-common_2",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798757000,
-        "narHash": "sha256-4tAbn8OCRToW6MVh1JTSiZfqYNWJNeDT1+Q8g7AC7hk=",
-        "owner": "Avunu",
-        "repo": "nixos-install-helper",
-        "rev": "7ece28ddea690cc915c9d699c90b45b6a60f21b2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Avunu",
-        "repo": "nixos-install-helper",
-        "type": "github"
-      }
-    },
-    "nixos-install-helper_2": {
-      "inputs": {
-        "disko": [
-          "nixos-micro-desktop",
-          "disko"
-        ],
-        "nixos-anywhere": "nixos-anywhere_2",
-        "nixos-common": "nixos-common_3",
-        "nixpkgs": [
-          "nixos-micro-desktop",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798167568,
-        "narHash": "sha256-sCWbXWlHjLrwUnd9MZ14IptM0tVDKbyAP3BV2qzc17s=",
-        "owner": "Avunu",
-        "repo": "nixos-install-helper",
-        "rev": "87485e6e895982dec766f32331729bdde76bb071",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Avunu",
-        "repo": "nixos-install-helper",
-        "type": "github"
-      }
-    },
     "nixos-micro-desktop": {
       "inputs": {
-        "disko": "disko_3",
+        "disko": "disko",
         "nix-packagekit": "nix-packagekit",
-        "nixos-common": [
-          "nixos-common"
-        ],
-        "nixos-install-helper": "nixos-install-helper_2",
+        "nixos-common": "nixos-common",
         "nixpkgs": [
           "nixpkgs"
         ],
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1798751345,
-        "narHash": "sha256-7x8DDLI4uhmrzLnqDl2isdiadeCQB5RSJ+n1LpaSZJ8=",
+        "lastModified": 1798842356,
+        "narHash": "sha256-pqdsw5xBNyv1yFabR2OW71O7q3rq2vPz+1+xmgbvr0g=",
         "owner": "Avunu",
         "repo": "nixos-micro-desktop",
-        "rev": "bb12231df416ddd6b8a5631332e1244b172e2a68",
+        "rev": "b5a35310da926ae1cc9fef547ee9e2b9390c1d59",
         "type": "github"
       },
       "original": {
@@ -1568,8 +1351,9 @@
     },
     "pre-commit": {
       "inputs": {
-        "flake-compat": "flake-compat_2",
+        "flake-compat": "flake-compat_3",
         "nixpkgs": [
+          "nixos-micro-desktop",
           "nixos-common",
           "lanzaboote",
           "nixpkgs"
@@ -1635,7 +1419,7 @@
         "devenv": "devenv",
         "flake-parts": "flake-parts_7",
         "nix-devops": "nix-devops_3",
-        "nixos-common": "nixos-common_4",
+        "nixos-common": "nixos-common_2",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -1683,8 +1467,6 @@
         "autocraft-nix": "autocraft-nix",
         "determinate": "determinate",
         "llm-agents": "llm-agents",
-        "nixos-common": "nixos-common",
-        "nixos-install-helper": "nixos-install-helper",
         "nixos-micro-desktop": "nixos-micro-desktop",
         "nixpkgs": "nixpkgs_2",
         "rakazo-nix": "rakazo-nix",
@@ -1694,6 +1476,7 @@
     "rust-overlay": {
       "inputs": {
         "nixpkgs": [
+          "nixos-micro-desktop",
           "nixos-common",
           "lanzaboote",
           "nixpkgs"
@@ -1721,11 +1504,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798708126,
-        "narHash": "sha256-sT3h7y+LNJZb9RojEr6/eHUKUxtVo3RShpQ3IQosz60=",
+        "lastModified": 1798795950,
+        "narHash": "sha256-OpOk2dqaEnvuQvfkliyimpQR9G92/fgjDtetSJdUW6M=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "a1f0647af3cee99ebb5588c72b326ec46437bd9f",
+        "rev": "102d365c8b4fbe728b5d5342f0bcc4921334281e",
         "type": "github"
       },
       "original": {
@@ -1810,51 +1593,6 @@
       }
     },
     "treefmt-nix": {
-      "inputs": {
-        "nixpkgs": [
-          "nixos-install-helper",
-          "nixos-anywhere",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796678579,
-        "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
-        "owner": "numtide",
-        "repo": "treefmt-nix",
-        "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "treefmt-nix",
-        "type": "github"
-      }
-    },
-    "treefmt-nix_2": {
-      "inputs": {
-        "nixpkgs": [
-          "nixos-micro-desktop",
-          "nixos-install-helper",
-          "nixos-anywhere",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796678579,
-        "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
-        "owner": "numtide",
-        "repo": "treefmt-nix",
-        "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "treefmt-nix",
-        "type": "github"
-      }
-    },
-    "treefmt-nix_3": {
       "inputs": {
         "nixpkgs": [
           "rakazo-nix",

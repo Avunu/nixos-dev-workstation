@@ -33,23 +33,15 @@
       url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixos-common = {
-      url = "github:Avunu/nixos-common/release";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # Also where nixos-common comes from: its modules (nixosCommon.*) are in the desktop's, and
+    # its installer is passed through (lib.mkHost, nixosModules.installHelper).
     nixos-micro-desktop = {
       url = "github:Avunu/nixos-micro-desktop";
       inputs.nixpkgs.follows = "nixpkgs";
-      # Both import its modules, and two copies would declare each option twice.
-      inputs.nixos-common.follows = "nixos-common";
     };
     rclone-nix = {
       url = "github:Avunu/rclone-nix";
       # inputs.nixpkgs.follows = "nixpkgs";
-    };
-    nixos-install-helper = {
-      url = "github:Avunu/nixos-install-helper";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     # Rakazo's desktop app, command-line client and connectors (services.rakazo.client).
     rakazo-nix = {
@@ -81,19 +73,19 @@
       # is chosen at install time, living on as a small /etc/nixos flake that
       # imports devWorkstation from here. Started in an empty directory, its
       # wizard instead bootstraps a repository for one machine, whose flake
-      # calls lib.mkHost with `repo` (nixos-install-helper's lib.mkHost).
+      # calls lib.mkHost with `repo` (nixos-common's lib.mkHost).
       template = self.lib.mkHost {
         inherit self;
         upstream = "github:Avunu/nixos-dev-workstation";
       };
     in
     {
-      # nixos-install-helper's lib.mkHost with this project filled in: what this
+      # nixos-common's lib.mkHost with this project filled in: what this
       # flake's own installer is built from, and the one call a host repo's
       # flake makes.
       lib.mkHost =
         args:
-        inputs.nixos-install-helper.lib.mkHost (
+        inputs.nixos-micro-desktop.lib.mkHost (
           {
             inherit nixpkgs;
             module = self.nixosModules.devWorkstation;
@@ -432,7 +424,6 @@
             # nix.custom.conf, which it includes. `determinate.enable = false` backs
             # it out.
             inputs.determinate.nixosModules.default
-            inputs.nixos-common.nixosModules.default
             inputs.nixos-micro-desktop.nixosModules.microDesktop
             inputs.rclone-nix.nixosModules.default
             inputs.agenix.nixosModules.default
@@ -443,7 +434,7 @@
             # For installHelper.flakeStyle/repo, read below. mkProject imports
             # the same file into its install systems; the module system
             # de-duplicates it by path.
-            inputs.nixos-install-helper.nixosModules.installHelper
+            inputs.nixos-micro-desktop.nixosModules.installHelper
             inputs.autocraft-nix.nixosModules.task-runner
           ];
 
@@ -597,7 +588,7 @@
               # (secrets/key.age). Also keeps its mode root-only. A host repo's
               # GitHub token reaches nix and git through
               # installHelper.githubTokenFile, which lib.mkHost sets.
-              agenixKey = inputs.nixos-install-helper.lib.agenixKeyPath;
+              agenixKey = inputs.nixos-micro-desktop.lib.agenixKeyPath;
               # micro-desktop's system-upgrade timer is the upgrade mechanism
               # (it waits for an idle, unmetered machine); point it at the repo
               # rather than running system.autoUpgrade beside it.

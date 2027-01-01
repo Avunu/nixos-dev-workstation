@@ -58,7 +58,7 @@ error: A definition for option `devWorkstation.hostName' is not of type `string 
 
 The `In` line does not always name the file to edit: for a value in `devWorkstation-settings.json`, it can name another file. Look for `hostName` in `devWorkstation-settings.json` and in `host.nix`. Change it to a valid name, stage the file with `git add`, and run the check again. See [Settings](settings.md#keys) and [Push a change](keep-in-sync.md#push-a-change).
 
-A `hostname` key in lowercase is a different error. The bootstrap in Avunu/nixos-install-helper, at the revision that the workstation's `flake.lock` pins (45c4593), reads it as a fallback for the host name and moves the settings file into the repository unchanged, so the key can reach `devWorkstation-settings.json`. Evaluation then fails with ``The option `devWorkstation.hostname' does not exist.`` Nix may add a line that suggests `devWorkstation.hostName`. Rename the key to `hostName`.
+A `hostname` key in lowercase is a different error. The bootstrap refuses it now, but older versions moved such a settings file into the repository unchanged. Evaluation then fails with ``The option `devWorkstation.hostname' does not exist.`` Nix may add a line that suggests `devWorkstation.hostName`. Rename the key to `hostName`.
 
 ## Upgrades don't run
 

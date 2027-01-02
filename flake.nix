@@ -8,7 +8,7 @@
   # from the option defaults, because in a git checkout a flake reads only tracked files and installer/
   # is git-ignored, so a host's own ISO comes from its host repository. Booting that
   # default ISO on a machine where it finds no bootloader on a partition labelled ESP or boot erases
-  # /dev/nvme0n1, the default diskDevice, after a 10-second countdown. Nothing in this flake's NixOS configuration, the Determinate NixOS module, micro-desktop or the install helper sets the Determinate cache or its key on a host, so a host built from here starts without them. A developer's machine may already have them in its own Nix configuration. Nix still
+  # /dev/nvme0n1, the default diskDevice, after a 10-second countdown. A host built from here trusts that cache too: micro-desktop sets it. Nix still
   # asks about each of the two nixConfig settings unless the answer is already saved,
   # and after each answer whether to remember it. docs/install-new-host.md, step 2,
   # says what to answer.
@@ -21,10 +21,6 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    determinate = {
-      url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -418,12 +414,10 @@
         in
         {
           imports = [
-            # Swaps nix.package for Determinate Nix and runs the daemon as
-            # determinate-nixd, which owns /etc/nix/nix.conf; everything NixOS
-            # generates from nix.settings (here and in microDesktop) moves to
-            # nix.custom.conf, which it includes. `determinate.enable = false` backs
-            # it out.
-            inputs.determinate.nixosModules.default
+            # Brings nixos-common, and with it Determinate Nix, whose daemon owns
+            # /etc/nix/nix.conf; what NixOS generates from nix.settings moves to
+            # nix.custom.conf, which it includes.
+            # `nixosCommon.nix.determinate.enable = false` backs it out.
             inputs.nixos-micro-desktop.nixosModules.microDesktop
             inputs.rclone-nix.nixosModules.default
             inputs.agenix.nixosModules.default
@@ -564,13 +558,6 @@
               )
             );
 
-            # disable the determinate nix garbage collector
-            # since it has a performance overhead and we don't need it
-            # Configure Determinate Nixd directly
-            environment.etc."determinate/config.json".text = builtins.toJSON {
-              garbageCollector.strategy = "disabled";
-            };
-
             # Software built against OpenSSL's compiled-in defaults looks for the
             # CA bundle at /etc/ssl/cert.pem, which NixOS does not create (it only
             # writes /etc/ssl/certs). uv-managed CPython does, so HTTPS fetches
@@ -594,21 +581,6 @@
               # rather than running system.autoUpgrade beside it.
               repo.autoUpgrade = mkIf repoManaged false;
             };
-
-            # Determinate's module points the nixpkgs registry entry at its own
-            # weekly nixpkgs tarball. It does so at priority 750, which beats
-            # the mkDefault pin NixOS puts on the nixpkgs this system was built
-            # from (nixpkgs.flake.setFlakeRegistry), so without this `nixpkgs#foo`
-            # and <nixpkgs> would quietly stop meaning "the revision I am
-            # running". Same pin as before, at a priority between the two.
-            # Deleting it takes Determinate's weekly nixpkgs instead, and lets
-            # go of the ~210 MB source tree this pin keeps in the closure.
-            nix.registry.nixpkgs.to = mkIf config.nixpkgs.flake.setFlakeRegistry (
-              mkOverride 500 {
-                type = "path";
-                path = config.nixpkgs.flake.source;
-              }
-            );
 
             # llm-agents
             nix.settings = {
